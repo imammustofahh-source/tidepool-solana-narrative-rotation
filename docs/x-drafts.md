@@ -1,4 +1,6 @@
-# Build-in-public X drafts (belum diposting)
+# Build-in-public X drafts
+
+Draft gabungan 1+2 sudah diposting QUINZA sendiri 9 Dec 2026: https://x.com/vellope2350891/status/2130544464943095970
 
 Akun: @vellope2350891. Tag wajib: @coingecko_api dan @superteam.
 Posting hanya setelah QUINZA menyetujui teks final dan demo live siap.

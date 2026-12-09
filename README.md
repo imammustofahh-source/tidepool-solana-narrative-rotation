@@ -17,6 +17,9 @@ live from public RPC in the visitor's browser (read-only).
 
 ## Screenshots
 
+Data-faithful renders from the same snapshot the live UI serves (the live
+demo above is the real UI).
+
 ![Rotation board](screenshots/1-board.png)
 *Proof KPIs + full rotation board, snapshot-labelled.*
 
@@ -152,7 +155,10 @@ WINNER-BLUEPRINT.md      winner-pattern blueprint written before coding
 ## Status
 
 MVP built 9 Dec 2026 during the hackathon window; public live demo deployed
-on GitHub Pages in snapshot mode the same day. Remaining before submission:
-refresh the snapshot daily, finalize the ≤3-minute demo video (script and
-captioned render in `docs/`), and submit through Superteam Earn before
+on GitHub Pages in snapshot mode the same day. Demo video final cut (2:08,
+English voiceover + captions): `docs/tidepool-demo-final.mp4`, live at
+https://imammustofahh-source.github.io/tidepool-solana-narrative-rotation/tidepool-demo-final.mp4
+Submission draft: `docs/submission-draft.md`. Remaining before submission:
+refresh the snapshot daily through 15 Dec, upload the video to X/YouTube/Loom
+(listing requirement), and submit through Superteam Earn before
 15 Dec 2026, 23:59 UTC.

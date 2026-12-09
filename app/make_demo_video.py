@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Render the captioned demo video (<=3:00) from snapshot-faithful screens.
 
-No browser/TTS in this environment, so narration is burned in as captions
-over the same board data the live UI serves. Shot list + narration text:
+Narration is burned in as captions over the same board data the live UI
+serves; scene timings match the English voiceover in the final cut. Shot list + narration text:
 docs/demo-script.md. Re-run after each snapshot refresh:
   python3 app/make_screenshots.py && python3 app/make_demo_video.py
-Output: docs/tidepool-demo.mp4 (1280x720, silent audio track for players
-that require one; add voiceover or a true screen capture before submit).
+Output: docs/tidepool-demo.mp4 (1280x720, silent audio track). Final cut
+with voiceover: docs/tidepool-demo-final.mp4 (mux TTS segments at scene
+starts 0/13/48/66/81/98/118s, +0.6s offset each).
 """
 import datetime
 import json
@@ -74,19 +75,19 @@ def main():
     d.rounded_rectangle([60, 400, 1220, 452], 10, outline=HOLD, width=2)
     d.text((80, 414), f"SNAPSHOT {snap['fetched_at_utc']}  |  Data by CoinGecko API",
            font=font(22, True), fill=HOLD)
-    scenes.append((img, 20))
+    scenes.append((img, 13))
 
     scenes.append((shot(os.path.join(ROOT, "screenshots", "1-board.png"),
                         f"Eight sectors, one tracked universe. {top['name']} is taking share: "
                         f"{top['change_pp_7d']:+.2f}pp in 24h to {top['share_now_pct']:.1f}%. "
                         f"{fader['name']} gives share back, {fader['change_pp_7d']:+.2f}pp. "
-                        "Nothing double-counted."), 30))
+                        "Nothing double-counted."), 35))
     scenes.append((shot(os.path.join(ROOT, "screenshots", "2-sector-detail.png"),
                         "Click any sector: share path, market cap, volume, exact CoinGecko "
-                        "category. Two honest points — 24h ago and now."), 30))
+                        "category. Two honest points — 24h ago and now."), 18))
     scenes.append((shot(os.path.join(ROOT, "screenshots", "3-recap-solana.png"),
                         "Daily recap written from board numbers only: headline, three "
-                        "evidence bullets, verdict. Copy, paste, publish."), 30))
+                        "evidence bullets, verdict. Copy, paste, publish."), 15))
 
     img, d = slide("Live mainnet slot and epoch beside the market, plus read-only "
                    "wallet lookup. No transactions, no signing, no deposits.")
@@ -96,12 +97,12 @@ def main():
     d.text((90, 290), "Wallet balance lookup via getBalance — addresses are only read.",
            font=font(22), fill=MUTED)
     d.text((60, 390), "Data by CoinGecko API", font=font(20), fill=MUTED)
-    scenes.append((img, 25))
+    scenes.append((img, 17))
 
     scenes.append((shot(os.path.join(ROOT, "screenshots", "4-filter-methodology.png"),
                         "Honesty panel: 24-hour basis, global category totals (not "
                         "Solana-only caps), dated snapshot archive growing daily. "
-                        "Data by CoinGecko API on every screen."), 25))
+                        "Data by CoinGecko API on every screen."), 20))
 
     img, d = slide("Tidepool — see which Solana narrative tide is rising before it "
                    "peaks. Try the live demo, link below.")
@@ -110,7 +111,7 @@ def main():
            font=font(27, True), fill=UP)
     d.text((60, 340), "Long Tail Hackathon · Analytics, Data & Media · Data by CoinGecko API",
            font=font(23), fill=MUTED)
-    scenes.append((img, 15))
+    scenes.append((img, 10))
 
     tmp = "/tmp/tidepool-demo"
     os.makedirs(tmp, exist_ok=True)
