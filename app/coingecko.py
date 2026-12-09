@@ -33,13 +33,11 @@ def fetch_categories(key=None, opener=None):
 def sectors_from_categories(categories):
     """Map CoinGecko category rows to Tidepool sectors.
 
-    Returns (sectors, unmapped_b). Live categories carry current market cap
-    and 24h change only, so history is a flat 15-point series anchored at the
-    current value with the 7-day point derived from market_cap_change_24h
-    compounded is NOT fabricated: instead share_7d uses the 24h change once
-    and the board labels live history as insufficient. To keep the math
-    honest, live mode builds a 2-point effective history repeated across the
-    window and the UI shows the 24h basis.
+    Returns (sectors, unmapped_b). Categories carry current market cap and
+    24h change only, so each sector history is exactly two honest points:
+    24h ago (derived from market_cap_change_24h) and now. Nothing between
+    those points is invented; multi-day history comes from the dated
+    snapshot archive in data/history/ as it accumulates.
     """
     by_id = {c.get("id"): c for c in categories}
     sectors = []
@@ -61,7 +59,7 @@ def sectors_from_categories(categories):
         mcap_b = mcap / 1e9
         mapped_total += mcap_b
         prev_b = mcap_b / (1 + change_24h / 100.0) if change_24h > -100 else mcap_b
-        history = [round(prev_b, 3)] * 14 + [round(mcap_b, 3)]
+        history = [round(prev_b, 3), round(mcap_b, 3)]  # 24h ago -> now, nothing invented between
         sectors.append({
             "name": name,
             "coingecko_categories": cat_ids,

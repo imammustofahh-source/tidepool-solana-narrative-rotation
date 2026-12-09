@@ -9,6 +9,12 @@ Staking) as shares of one tracked universe, shows who is gaining or giving
 back share, and writes a daily recap from the numbers that a newsletter writer
 or trader can copy and publish in ten seconds.
 
+**Live demo (key-free snapshot mode):**
+https://imammustofahh-source.github.io/tidepool-solana-narrative-rotation/
+The public page embeds a timestamp-labelled CoinGecko snapshot — no API key
+in the page or repo — and reads Solana mainnet slot/epoch and wallet balances
+live from public RPC in the visitor's browser (read-only).
+
 ## Screenshots
 
 ![Rotation board](screenshots/1-board.png)
@@ -43,12 +49,24 @@ Data modes, in priority order:
    SNAPSHOT on every screen. This is how the public demo runs key-free.
 3. **Sample** — if no snapshot exists, clearly-labelled sample data.
 
-Refresh the snapshot with your own key (never commit the key):
+Refresh the snapshot daily (never commit the key). Either with your own key:
 
 ```bash
 cp .env.example .env   # fill COINGECKO_API_KEY locally
 python3 app/refresh_snapshot.py
 ```
+
+or from a categories JSON fetched through a secure connector, so no key ever
+touches this repo:
+
+```bash
+python3 app/refresh_snapshot.py --categories-file /tmp/categories.json
+python3 app/build_static.py   # rebuild docs/index.html for GitHub Pages
+```
+
+Each refresh also archives `data/history/YYYY-MM-DD.json`. The history panel
+shows every dated snapshot archived so far; history grows one real snapshot
+per day and is never backfilled.
 
 Tests (offline): `python3 app/test_app.py`
 
@@ -65,7 +83,7 @@ Tests (offline): `python3 app/test_app.py`
   in percentage points, momentum, verdict, and every sentence of the daily
   recap. Categories overlap on CoinGecko, so the tracked universe is the sum
   of the 8 mapped sectors only — never a sum of all categories.
-- Every screen carries the attribution **Data by Coingecko API**.
+- Every screen carries the attribution **Data by CoinGecko API**.
 - Honesty rules: snapshot data is timestamp-labelled, sample data is labelled
   SAMPLE, missing inputs are reported instead of estimated, and no figure is
   fabricated. Category market caps are global category totals; Tidepool does
@@ -95,6 +113,21 @@ Tests (offline): `python3 app/test_app.py`
 - The daily recap is generated deterministically from board numbers only:
   headline, three evidence bullets, one verdict line, attribution.
 
+## Honest limitations
+
+- **24-hour basis, not week-on-week yet.** CoinGecko categories expose current
+  market cap and `market_cap_change_24h`, so rotation is share change vs 24h
+  ago. The sector chart shows exactly two honest points (24h ago → now);
+  nothing between them is invented.
+- **Global categories, not Solana-only caps.** Category market caps are
+  global CoinGecko category totals. Tidepool frames them for Solana
+  narrative watchers and never claims they are Solana-only market caps.
+- **Overlapping categories.** The tracked universe is only the sum of the 8
+  mapped sectors (= 100%); every other category is excluded rather than
+  double-counted.
+- **History is young.** Multi-day evidence is the dated snapshot archive in
+  `data/history/` (started 9 Dec 2026), refreshed daily until submission.
+
 ## Project layout
 
 ```text
@@ -102,12 +135,15 @@ app/server.py            stdlib HTTP server + JSON API
 app/rotation.py          share / rotation / momentum / recap math
 app/coingecko.py         CoinGecko categories client + sector mapping
 app/solana.py            read-only Solana RPC (slot, epoch, balance)
-app/refresh_snapshot.py  cache a fresh snapshot with your own key
+app/refresh_snapshot.py  cache snapshot + dated history archive (key-safe)
+app/build_static.py      build key-free docs/index.html for GitHub Pages
 app/make_sample.py       regenerate the labelled sample dataset
 app/make_screenshots.py  render the 4 preview screenshots
 app/test_app.py          offline tests
 app/static/index.html    dashboard UI
 data/snapshot.json       timestamped CoinGecko snapshot (no key)
+data/history/            dated snapshot archive, one file per refresh day
+docs/index.html          generated static demo served by GitHub Pages
 data/sample_sectors.json labelled sample fallback
 docs/                    demo script + build-in-public X drafts
 WINNER-BLUEPRINT.md      winner-pattern blueprint written before coding
@@ -115,6 +151,8 @@ WINNER-BLUEPRINT.md      winner-pattern blueprint written before coding
 
 ## Status
 
-MVP built 9 Dec 2026 during the hackathon window. Next: deploy a public live
-demo, record the 3-minute demo video, refresh the snapshot daily, and submit
-through Superteam Earn before 15 Dec 2026, 23:59 UTC.
+MVP built 9 Dec 2026 during the hackathon window; public live demo deployed
+on GitHub Pages in snapshot mode the same day. Remaining before submission:
+refresh the snapshot daily, finalize the ≤3-minute demo video (script and
+captioned render in `docs/`), and submit through Superteam Earn before
+15 Dec 2026, 23:59 UTC.

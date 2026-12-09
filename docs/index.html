@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidepool — Solana Narrative Rotation</title>
+<meta name="description" content="See which Solana narrative tide is rising: 8-sector share rotation, daily recap, read-only Solana panel. Data by CoinGecko API.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--line:#263157;--text:#e8ecf8;--muted:#93a0c4;--up:#2ee6a8;--down:#ff6b81;--hold:#ffc857;--accent:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:30px;margin:0}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 14px}
+.banner{border:1px solid var(--hold);color:var(--hold);border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:14px}
+.banner.live{border-color:var(--up);color:var(--up)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font-size:24px;display:block}.kpi span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}tr.row{cursor:pointer}tr.row:hover{background:#1a2342}tr.sel{background:#1d2a52}
+.up{color:var(--up)}.down{color:var(--down)}.hold{color:var(--hold)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+button{background:#1d2a52;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 13px;cursor:pointer;font-weight:600}
+button.on{background:var(--accent);color:#08122b}
+input{background:#0e1530;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px;width:100%}
+pre{white-space:pre-wrap;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 ui-monospace,monospace}
+.muted{color:var(--muted);font-size:13px}.foot{margin-top:16px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.attr{color:var(--muted);font-size:12px;margin-top:10px}
+canvas{width:100%;height:230px}
+ul{margin:6px 0;padding-left:18px}
+</style></head><body><div class="wrap">
+<h1>🌊 Tidepool — Solana Narrative Rotation</h1>
+<p class="sub">See which Solana narrative tide is rising before it peaks: sector share of market cap, rotation over the last 24 hours, and a daily recap written from the numbers.</p>
+<div id="banner" class="banner">Loading…</div>
+<section class="kpis" id="kpis"></section>
+<div class="grid">
+ <section class="card"><h2>Rotation board <span class="muted" id="basis"></span></h2>
+  <p><button data-f="all" class="on">All</button> <button data-f="Rising">Rising only</button> <button data-f="Fading">Fading only</button></p>
+  <table><thead><tr><th>Sector</th><th>Share</th><th>Δ pp</th><th>Mcap $B</th><th>Change</th><th>Momentum</th><th>Verdict</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+  <p class="muted" id="accounting"></p><p class="attr">Data by CoinGecko API</p></section>
+ <section class="card"><h2 id="detailTitle">Sector detail</h2>
+  <canvas id="chart" width="520" height="230"></canvas><p class="muted" id="detail"></p>
+  <p class="attr">Data by CoinGecko API</p></section>
+</div>
+<div class="grid" style="margin-top:14px">
+ <section class="card"><h2>Daily recap — copy &amp; publish</h2><pre id="recap"></pre>
+  <button id="copy">Copy recap</button> <span class="muted" id="copied"></span>
+  <p class="attr">Data by CoinGecko API</p></section>
+ <section class="card"><h2>Solana live (read-only)</h2><p id="solana" class="muted">Reading mainnet…</p>
+  <p><input id="wallet" placeholder="Paste a Solana wallet address (read-only balance)"></p>
+  <button id="lookup">Look up balance</button><p class="muted" id="walletOut"></p>
+  <p class="muted">Public RPC reads only. No transactions, no signing, no deposits. Addresses are only read.</p>
+  <p class="attr">Chain state: Solana mainnet-beta public RPC · Market data by CoinGecko API</p></section>
+</div>
+<div class="grid" style="margin-top:14px">
+ <section class="card"><h2>Snapshot history (real archive)</h2><div id="history" class="muted">Loading…</div>
+  <p class="attr">Data by CoinGecko API</p></section>
+ <section class="card"><h2>Methodology &amp; honest limitations</h2>
+  <p class="muted">Share = sector market cap ÷ tracked universe (the 8 mapped narrative sectors = 100%). Verdict: Rising ≥ +0.30pp, Fading ≤ −0.30pp, else Holding. Momentum = 10×Δpp + 0.5×period market-cap %. Recap sentences are generated deterministically from board numbers only; missing inputs are reported, never estimated.</p>
+  <ul class="muted" id="limitations"></ul>
+  <p class="attr">Data by CoinGecko API</p></section>
+</div>
+<div class="foot"><span>Data by CoinGecko API</span><span>Tidepool · Long Tail Analytics, Data &amp; Media · Solana mainnet read-only</span></div>
+</div>
+<script>window.__TIDEPOOL_DATA__={"mode": "snapshot", "mode_label": "SNAPSHOT 2026-12-09T05:25:42+00:00 - CoinGecko API categories", "basis": "share change vs 24h ago (cached snapshot, no key in repo)", "attribution": "Data by CoinGecko API", "chart_start_label": "24h ago", "period_label": "24 hours", "history": [{"date": "2026-12-09", "fetched_at_utc": "2026-12-09T05:25:42+00:00", "top_gainer": "RWA", "top_rotation_pp": 0.586, "biggest_fader": "DeFi", "biggest_fade_pp": -0.292, "universe_mcap_usd_b": 159.11}], "limitations": ["Rotation basis is 24 hours: CoinGecko categories expose current market cap and market_cap_change_24h, so share change is vs 24h ago, not week-on-week yet.", "Category market caps are global CoinGecko category totals, not Solana-only market caps. Tidepool frames them for Solana narrative watchers and never claims otherwise.", "CoinGecko categories overlap, so the tracked universe is only the sum of the 8 mapped sectors (= 100%); all other categories are excluded, never double-counted.", "Multi-day history is the dated snapshot archive below; it grows one real snapshot per refresh day and is never backfilled with invented points."], "board": {"rows": [{"name": "RWA", "coingecko_categories": ["real-world-assets-rwa"], "mcap_usd_b": 68.766, "volume_24h_usd_b": 2.23, "share_now_pct": 43.219, "share_7d_ago_pct": 42.633, "change_pp_7d": 0.586, "mcap_change_7d_pct": 1.24, "momentum": 6.48, "verdict": "Rising", "share_history_pct": [42.633, 43.219]}, {"name": "Payments", "coingecko_categories": ["payment-solutions"], "mcap_usd_b": 1.417, "volume_24h_usd_b": 0.068, "share_now_pct": 0.891, "share_7d_ago_pct": 0.866, "change_pp_7d": 0.025, "mcap_change_7d_pct": 2.76, "momentum": 1.63, "verdict": "Holding", "share_history_pct": [0.866, 0.891]}, {"name": "Gaming", "coingecko_categories": ["gaming"], "mcap_usd_b": 2.454, "volume_24h_usd_b": 0.341, "share_now_pct": 1.542, "share_7d_ago_pct": 1.53, "change_pp_7d": 0.012, "mcap_change_7d_pct": 0.66, "momentum": 0.45, "verdict": "Holding", "share_history_pct": [1.53, 1.542]}, {"name": "Liquid Staking", "coingecko_categories": ["liquid-staking-tokens"], "mcap_usd_b": 0.037, "volume_24h_usd_b": 0.157, "share_now_pct": 0.023, "share_7d_ago_pct": 0.023, "change_pp_7d": 0.0, "mcap_change_7d_pct": 0.0, "momentum": 0.0, "verdict": "Holding", "share_history_pct": [0.023, 0.023]}, {"name": "DePIN", "coingecko_categories": ["depin"], "mcap_usd_b": 6.303, "volume_24h_usd_b": 0.327, "share_now_pct": 3.961, "share_7d_ago_pct": 4.004, "change_pp_7d": -0.043, "mcap_change_7d_pct": -1.21, "momentum": -1.03, "verdict": "Holding", "share_history_pct": [4.004, 3.961]}, {"name": "Memecoins", "coingecko_categories": ["meme-token"], "mcap_usd_b": 17.535, "volume_24h_usd_b": 1.235, "share_now_pct": 11.021, "share_7d_ago_pct": 11.072, "change_pp_7d": -0.051, "mcap_change_7d_pct": -0.6, "momentum": -0.81, "verdict": "Holding", "share_history_pct": [11.072, 11.021]}, {"name": "AI", "coingecko_categories": ["artificial-intelligence"], "mcap_usd_b": 15.099, "volume_24h_usd_b": 1.471, "share_now_pct": 9.49, "share_7d_ago_pct": 9.727, "change_pp_7d": -0.237, "mcap_change_7d_pct": -2.57, "momentum": -3.66, "verdict": "Holding", "share_history_pct": [9.727, 9.49]}, {"name": "DeFi", "coingecko_categories": ["decentralized-finance-defi"], "mcap_usd_b": 47.499, "volume_24h_usd_b": 3.641, "share_now_pct": 29.853, "share_7d_ago_pct": 30.145, "change_pp_7d": -0.292, "mcap_change_7d_pct": -1.1, "momentum": -3.47, "verdict": "Holding", "share_history_pct": [30.145, 29.853]}], "universe_mcap_usd_b": 159.11, "mapped_share_pct": 100.0, "unmapped_share_pct": 0.0, "sectors_mapped": 8, "top_gainer": "RWA", "top_rotation_pp": 0.586, "biggest_fader": "DeFi", "biggest_fade_pp": -0.292}, "recap": {"headline": "RWA is taking share: +0.59pp in 24 hours to 43.2% of the tracked narrative universe.", "bullets": ["RWA market cap +1.2% over the period; momentum +6.5, the strongest rotation on the board.", "Payments follows at +0.03pp (0.9% share, holding).", "DeFi is giving share back: -0.29pp to 29.9%, market cap -1.1% over the period."], "verdict": "1 of 8 mapped narratives are rising (RWA); the 8 mapped sectors are the tracked universe (100.0% accounted, other overlapping categories excluded).", "text": "Solana Narrative Rotation - 2026-12-09 (SNAPSHOT 2026-12-09T05:25:42+00:00 - CoinGecko API categories)\nRWA is taking share: +0.59pp in 24 hours to 43.2% of the tracked narrative universe.\n\n- RWA market cap +1.2% over the period; momentum +6.5, the strongest rotation on the board.\n- Payments follows at +0.03pp (0.9% share, holding).\n- DeFi is giving share back: -0.29pp to 29.9%, market cap -1.1% over the period.\n\n1 of 8 mapped narratives are rising (RWA); the 8 mapped sectors are the tracked universe (100.0% accounted, other overlapping categories excluded).\n\nData by CoinGecko API - Tidepool"}};</script>
+<script>
+let DATA=null,filter='all',selected=null;
+const STATIC=typeof window.__TIDEPOOL_DATA__!=='undefined';
+const RPC='https://api.mainnet-beta.solana.com';
+const $=id=>document.getElementById(id);
+const cls=v=>v==='Rising'?'up':v==='Fading'?'down':'hold';
+const sgn=v=>(v>=0?'+':'')+v.toFixed(2);
+function render(){
+ const b=DATA.board,rows=b.rows.filter(r=>filter==='all'||r.verdict===filter);
+ $('banner').textContent=DATA.mode_label+' · '+DATA.attribution+(STATIC?' · public static demo, no API key in this page':'');
+ $('banner').className='banner'+(DATA.mode!=='sample'?' live':'');
+ $('basis').textContent='('+DATA.basis+')';
+ $('kpis').innerHTML=[
+  [b.top_gainer+' '+sgn(b.top_rotation_pp)+'pp','Top rotation ('+DATA.period_label+')'],
+  [b.biggest_fader+' '+sgn(b.biggest_fade_pp)+'pp','Biggest fade'],
+  [b.sectors_mapped+' / 8','Sectors mapped'],
+  ['$'+b.universe_mcap_usd_b.toFixed(1)+'B','Tracked universe'],
+  [DATA.mode.toUpperCase(),'Data mode']].map(x=>`<div class="kpi"><span>${x[1]}</span><b>${x[0]}</b></div>`).join('');
+ $('rows').innerHTML=rows.map(r=>`<tr class="row ${selected===r.name?'sel':''}" data-n="${r.name}"><td><b>${r.name}</b></td><td>${r.share_now_pct.toFixed(2)}%</td><td class="${r.change_pp_7d>=0?'up':'down'}">${sgn(r.change_pp_7d)}</td><td>${r.mcap_usd_b.toFixed(1)}</td><td class="${r.mcap_change_7d_pct>=0?'up':'down'}">${r.mcap_change_7d_pct>=0?'+':''}${r.mcap_change_7d_pct.toFixed(1)}%</td><td>${r.momentum>=0?'+':''}${r.momentum.toFixed(1)}</td><td><span class="pill ${cls(r.verdict)}">${r.verdict}</span></td></tr>`).join('');
+ $('accounting').textContent=`Accounting: the 8 mapped sectors are the tracked universe and sum to ${b.mapped_share_pct.toFixed(2)}%. Other CoinGecko categories are excluded (they overlap), never double-counted. Click a sector for its share path.`;
+ document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>{selected=tr.dataset.n;render();});
+ const r=b.rows.find(x=>x.name===selected)||b.rows[0];selected=r.name;
+ $('detailTitle').textContent=r.name+' — share of tracked universe';
+ $('detail').textContent=`${r.name}: ${r.share_7d_ago_pct.toFixed(2)}% (${DATA.chart_start_label}) → ${r.share_now_pct.toFixed(2)}% now (${sgn(r.change_pp_7d)}pp), market cap $${r.mcap_usd_b.toFixed(1)}B, volume 24h $${(r.volume_24h_usd_b||0).toFixed(2)}B, verdict ${r.verdict}. CoinGecko category: ${r.coingecko_categories.join(', ')} (global category total).`;
+ draw(r);$('recap').textContent=DATA.recap.text;
+ const h=DATA.history||[];
+ $('history').innerHTML=h.length?('<table><thead><tr><th>Date (UTC)</th><th>Top rotation</th><th>Biggest fade</th><th>Universe</th></tr></thead><tbody>'+
+  h.map(x=>`<tr><td>${x.date}</td><td>${x.top_gainer} ${sgn(x.top_rotation_pp)}pp</td><td>${x.biggest_fader} ${sgn(x.biggest_fade_pp)}pp</td><td>$${x.universe_mcap_usd_b.toFixed(1)}B</td></tr>`).join('')+
+  `</tbody></table><p>${h.length} dated snapshot${h.length>1?'s':''} archived so far, refreshed daily. History is never backfilled.</p>`)
+  :'No dated snapshots archived yet.';
+ $('limitations').innerHTML=(DATA.limitations||[]).map(x=>`<li>${x}</li>`).join('');
+}
+function draw(r){const c=$('chart'),x=c.getContext('2d'),h=r.share_history_pct;
+ x.clearRect(0,0,c.width,c.height);const mn=Math.min(...h),mx=Math.max(...h),pad=(mx-mn)*0.25||0.1;
+ x.strokeStyle='#263157';for(let i=0;i<4;i++){const y=20+i*60;x.beginPath();x.moveTo(44,y);x.lineTo(505,y);x.stroke();}
+ x.fillStyle='#93a0c4';x.font='12px system-ui';
+ x.fillText(mx.toFixed(2)+'%',2,24);x.fillText(mn.toFixed(2)+'%',2,204);
+ x.fillText(DATA.chart_start_label,44,226);x.fillText('now',478,226);
+ x.strokeStyle='#2ee6a8';x.lineWidth=3;x.beginPath();
+ h.forEach((v,i)=>{const px=h.length===1?270:44+i*(461/(h.length-1)),py=200-((v-(mn-pad))/((mx+pad)-(mn-pad)))*180;i?x.lineTo(px,py):x.moveTo(px,py);});
+ x.stroke();x.fillStyle='#2ee6a8';
+ h.forEach((v,i)=>{const px=h.length===1?270:44+i*(461/(h.length-1)),py=200-((v-(mn-pad))/((mx+pad)-(mn-pad)))*180;x.beginPath();x.arc(px,py,4,0,7);x.fill();});}
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('button[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();});
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(DATA.recap.text);$('copied').textContent='Copied.';};
+async function rpc(method,params){const r=await fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({jsonrpc:'2.0',id:1,method,params:params||[]})});const j=await r.json();
+ if(j.error)throw new Error(j.error.message||'RPC error');return j.result;}
+$('lookup').onclick=async()=>{const a=$('wallet').value.trim();$('walletOut').textContent='Reading…';
+ try{if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a))throw new Error('invalid Solana address');
+  if(STATIC){const v=await rpc('getBalance',[a]);$('walletOut').textContent=`${a} holds ${(v.value/1e9).toFixed(6)} SOL (read-only).`;}
+  else{const r=await fetch('/api/wallet?address='+encodeURIComponent(a));const j=await r.json();
+   $('walletOut').textContent=j.error?('Error: '+j.error):(`${j.address} holds ${j.sol} SOL (read-only).`);}}
+ catch(e){$('walletOut').textContent='Error: '+e.message;}};
+if(STATIC){DATA=window.__TIDEPOOL_DATA__;render();}
+else fetch('/api/rotation').then(r=>r.json()).then(j=>{DATA=j;render();});
+(async()=>{try{
+  if(STATIC){const slot=await rpc('getSlot');const ep=await rpc('getEpochInfo');
+   $('solana').textContent=`Mainnet slot ${slot.toLocaleString()} · epoch ${ep.epoch} · slot ${ep.slotIndex.toLocaleString()} of ${ep.slotsInEpoch.toLocaleString()} in epoch. (Live public RPC from your browser.)`;}
+  else{const j=await (await fetch('/api/solana')).json();
+   $('solana').textContent=j.error?('RPC error: '+j.error):`Mainnet slot ${j.slot.toLocaleString()} · epoch ${j.epoch} · slot ${j.slot_index.toLocaleString()} of ${j.slots_in_epoch.toLocaleString()} in epoch.`;}}
+ catch(e){$('solana').textContent='RPC error: '+e.message+' (board and recap above are unaffected).';}})();
+</script></body></html>

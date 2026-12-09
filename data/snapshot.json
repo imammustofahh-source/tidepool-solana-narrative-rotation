@@ -1,8 +1,8 @@
 {
   "mode": "snapshot",
   "source": "CoinGecko API /coins/categories",
-  "fetched_at_utc": "2026-12-09T05:23:24+00:00",
-  "attribution": "Data by Coingecko API",
+  "fetched_at_utc": "2026-12-09T05:25:42+00:00",
+  "attribution": "Data by CoinGecko API",
   "categories": [
     {
       "id": "real-world-assets-rwa",

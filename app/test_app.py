@@ -23,7 +23,7 @@ def main():
         assert r["verdict"] in ("Rising", "Holding", "Fading")
     recap = rotation.build_recap(board, "SAMPLE", "2026-12-09")
     assert board["top_gainer"] in recap["headline"]
-    assert "Data by Coingecko API" in recap["text"]
+    assert "Data by CoinGecko API" in recap["text"]
 
     fixture = [
         {"id": "artificial-intelligence", "market_cap": 20e9, "volume_24h": 1e9,
@@ -38,6 +38,25 @@ def main():
     assert unmapped == 0.0  # overlapping categories are never summed
     live_board = rotation.build_board(sectors, unmapped)
     assert live_board["top_gainer"] == "AI"
+
+    # Snapshot/live mapping: exactly two honest history points (24h ago, now).
+    snap = json.load(open(os.path.join(ROOT, "data", "snapshot.json")))
+    s_sectors, s_unmapped = coingecko.sectors_from_categories(snap["categories"])
+    assert len(s_sectors) == 8 and s_unmapped == 0.0
+    s_board = rotation.build_board(s_sectors, s_unmapped)
+    assert all(len(r["share_history_pct"]) == 2 for r in s_board["rows"])
+    assert abs(sum(r["share_now_pct"] for r in s_board["rows"]) - 100) < 0.01
+    hist_dir = os.path.join(ROOT, "data", "history")
+    archives = sorted(f for f in os.listdir(hist_dir) if f.endswith(".json"))
+    assert archives, "dated snapshot archive missing"
+    # Static export: key-free, attributed, 8 sectors embedded.
+    static = open(os.path.join(ROOT, "docs", "index.html")).read()
+    assert "Data by CoinGecko API" in static and "__TIDEPOOL_DATA__" in static
+    for name in ("RWA", "DeFi", "Memecoins", "AI", "DePIN", "Gaming",
+                 "Payments", "Liquid Staking"):
+        assert name in static, name
+    import re
+    assert not re.search(r"CG-[A-Za-z0-9_-]{10,}", static), "key-like string in export"
 
     try:
         solana.wallet_balance("not an address")

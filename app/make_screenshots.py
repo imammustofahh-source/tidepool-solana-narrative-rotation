@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BG, CARD, LINE = (11, 16, 32), (20, 27, 51), (38, 49, 87)
 TEXT, MUTED = (232, 236, 248), (147, 160, 196)
 UP, DOWN, HOLD = (46, 230, 168), (255, 107, 129), (255, 200, 87)
-BANNER = "SAMPLE DATA - not live market data  |  Data by Coingecko API"
+BANNER = "SAMPLE DATA - not live market data  |  Data by CoinGecko API"
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
@@ -35,7 +35,7 @@ def canvas(title):
     d.rounded_rectangle([40, 104, 1240, 140], 8, outline=HOLD, width=2)
     d.text((56, 112), BANNER,
            font=font(16, True), fill=HOLD)
-    d.text((40, 762), "Data by Coingecko API", font=font(15), fill=MUTED)
+    d.text((40, 762), "Data by CoinGecko API", font=font(15), fill=MUTED)
     d.text((820, 762), "Long Tail - Analytics, Data & Media", font=font(15), fill=MUTED)
     return img, d
 
@@ -67,7 +67,7 @@ def main():
         sectors, unmapped = coingecko.sectors_from_categories(snap["categories"])
         board = rotation.build_board(sectors, unmapped)
         recap = rotation.build_recap(board, "SNAPSHOT " + snap["fetched_at_utc"], "2026-12-09", "24 hours")
-        globals()["BANNER"] = "SNAPSHOT " + snap["fetched_at_utc"] + "  |  Data by Coingecko API"
+        globals()["BANNER"] = "SNAPSHOT " + snap["fetched_at_utc"] + "  |  Data by CoinGecko API"
     else:
         sample = json.load(open(os.path.join(ROOT, "data", "sample_sectors.json")))
         board = rotation.build_board(sample["sectors"], sample["unmapped_mcap_usd_b"])
@@ -92,13 +92,13 @@ def main():
     img, d = canvas(f"2. {top['name']} detail - share of mapped universe")
     hist = top["share_history_pct"]
     mn, mx = min(hist), max(hist)
-    pts = [(90 + i * 78, 620 - (v - mn) / (mx - mn or 1) * 380) for i, v in enumerate(hist)]
+    pts = [(90 + i * (1090 / max(len(hist) - 1, 1)), 620 - (v - mn) / (mx - mn or 1) * 380) for i, v in enumerate(hist)]
     for gy in range(240, 641, 100):
         d.line([90, gy, 1180, gy], fill=LINE)
     d.line(pts, fill=UP, width=5)
     for p in pts:
         d.ellipse([p[0] - 6, p[1] - 6, p[0] + 6, p[1] + 6], fill=UP)
-    d.text((90, 660), f"{top['share_7d_ago_pct']:.2f}% period start -> {top['share_now_pct']:.2f}% today "
+    d.text((90, 660), f"{top['share_7d_ago_pct']:.2f}% 24h ago -> {top['share_now_pct']:.2f}% now "
            f"({top['change_pp_7d']:+.2f}pp), market cap ${top['mcap_usd_b']:.1f}B, verdict {top['verdict']}",
            font=font(19), fill=TEXT)
     img.save(os.path.join(out, "2-sector-detail.png"))
@@ -115,11 +115,15 @@ def main():
            font=font(18), fill=MUTED)
     img.save(os.path.join(out, "3-recap-solana.png"))
 
-    img, d = canvas("4. Filter proof - Fading only + methodology")
     fading = [r for r in board["rows"] if r["verdict"] == "Fading"]
+    flabel = "Fading"
+    if not fading:  # honest empty state would prove nothing; show Rising filter
+        fading = [r for r in board["rows"] if r["verdict"] == "Rising"]
+        flabel = "Rising"
+    img, d = canvas(f"4. Filter proof - {flabel} only + methodology")
     y = board_rows(d, fading, y=190)
-    d.text((56, y + 24), f"Filter active: {len(fading)} of {board['sectors_mapped']} sectors fading. "
-           f"Mapped {board['mapped_share_pct']:.2f}% + unmapped {board['unmapped_share_pct']:.2f}% = 100%.",
+    d.text((56, y + 24), f"Filter active: {len(fading)} of {board['sectors_mapped']} sectors {flabel.lower()}. "
+           f"Tracked universe = 8 mapped sectors = {board['mapped_share_pct']:.2f}% accounted.",
            font=font(18), fill=TEXT)
     d.text((56, y + 62), "Share = sector mcap / tracked universe. Rising >= +0.30pp, Fading <= -0.30pp.",
            font=font(17), fill=MUTED)

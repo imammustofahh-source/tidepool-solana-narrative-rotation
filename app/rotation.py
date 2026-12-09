@@ -34,11 +34,12 @@ def build_board(sectors, unmapped_b):
     rows = []
     for s in sectors:
         hist = s["mcap_history_usd_b"]
+        start = len(hist) - 8 if len(hist) >= 8 else 0
         share_now = 100.0 * hist[-1] / totals[-1]
-        share_7d = 100.0 * hist[-8] / totals[-8]
+        share_7d = 100.0 * hist[start] / totals[start]
         share_hist = [round(100.0 * hist[d] / totals[d], 3) for d in range(days)]
         change_pp = share_now - share_7d
-        mcap_change_7d = 100.0 * (hist[-1] / hist[-8] - 1)
+        mcap_change_7d = 100.0 * (hist[-1] / hist[start] - 1)
         momentum = round(change_pp * 10 + mcap_change_7d * 0.5, 2)
         rows.append({
             "name": s["name"],
@@ -87,13 +88,14 @@ def build_recap(board, mode_label, date_label, period="7 days"):
     ]
     verdict_line = (
         f"{len(rising)} of {board['sectors_mapped']} mapped narratives are rising "
-        f"({', '.join(rising) if rising else 'none'}); mapped sectors cover "
-        f"{board['mapped_share_pct']:.1f}% of the tracked universe, "
-        f"{board['unmapped_share_pct']:.1f}% unmapped lane."
+        f"({', '.join(rising) if rising else 'none'}); the "
+        f"{board['sectors_mapped']} mapped sectors are the tracked universe "
+        f"({board['mapped_share_pct']:.1f}% accounted, other overlapping "
+        f"categories excluded)."
     )
     text = "\n".join(
         [f"Solana Narrative Rotation - {date_label} ({mode_label})", headline, ""]
         + [f"- {b}" for b in bullets]
-        + ["", verdict_line, "", "Data by Coingecko API - Tidepool"]
+        + ["", verdict_line, "", "Data by CoinGecko API - Tidepool"]
     )
     return {"headline": headline, "bullets": bullets, "verdict": verdict_line, "text": text}
