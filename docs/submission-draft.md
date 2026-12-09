@@ -43,13 +43,9 @@ https://imammustofahh-source.github.io/tidepool-solana-narrative-rotation/
 **Public GitHub repo:**
 https://github.com/imammustofahh-source/tidepool-solana-narrative-rotation
 
-**Demo video (2:08, English voiceover + burned-in captions):**
-https://imammustofahh-source.github.io/tidepool-solana-narrative-rotation/tidepool-demo-final.mp4
-⚠️ Listing says demo video on **YouTube, Loom or X**, viewable by anyone with
-the link. Before submitting, upload `docs/tidepool-demo-final.mp4` to one of
-those (e.g. an X post from @vellope2350891 tagging @coingecko_api and
-@superteam, or YouTube unlisted) and paste that URL in the form. Keep the
-Pages MP4 as backup link in the description.
+**Demo video (2:08, English voiceover + burned-in captions) on X:**
+https://x.com/vellope2350891/status/2130546479588954414
+Backup MP4: https://imammustofahh-source.github.io/tidepool-solana-narrative-rotation/tidepool-demo-final.mp4
 
 **How CoinGecko API is used:**
 CoinGecko category data is the product's market engine. Tidepool calls
@@ -90,7 +86,7 @@ https://x.com/vellope2350891/status/2130544464943095970
 - Live app/demo link ✔ (GitHub Pages, key-free snapshot mode)
 - Public GitHub repo ✔
 - Demo video up to 3 minutes on YouTube, Loom or X, viewable by anyone with
-  the link — video done (2:08), **upload to X/YouTube/Loom still needed**
+  the link — video done (2:08) and uploaded to X 9 Dec 2026
 - README with setup steps + `.env.example` (no real keys) ✔
 - README "How CoinGecko API is used" + "How Solana is used" sections ✔
 - 2–4 screenshots or GIFs in README ✔ (4; data-faithful renders of the same
@@ -125,7 +121,7 @@ that is a bonus, not a plan.
 - [ ] Long description (above)
 - [ ] Live demo URL (Pages link, opens without login)
 - [ ] GitHub repo URL (public)
-- [ ] Demo video URL (**X/YouTube/Loom upload — do before submit**)
+- [x] Demo video URL on X: https://x.com/vellope2350891/status/2130546479588954414
 - [ ] Track selection: Analytics, Data & Media
 - [ ] Team members / solo (IMAM MUSTOFAH)
 - [ ] X username: vellope2350891
@@ -153,5 +149,5 @@ that is a bonus, not a plan.
 
 15 Dec 2026, afternoon WIB (after that day's snapshot refresh + final
 README/video check), well before the 23:59 UTC deadline. Do not submit
-before the video is uploaded to X/YouTube/Loom and every link is verified
+before every link is verified
 logged-out.
