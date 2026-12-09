@@ -1,0 +1,200 @@
+{
+  "mode": "sample",
+  "label": "SAMPLE DATA - not live market data",
+  "days": 15,
+  "unmapped_mcap_usd_b": 38.0,
+  "sectors": [
+    {
+      "name": "AI",
+      "coingecko_categories": [
+        "artificial-intelligence"
+      ],
+      "mcap_history_usd_b": [
+        18.4,
+        18.939,
+        19.442,
+        19.866,
+        20.18,
+        20.368,
+        20.43,
+        20.383,
+        20.261,
+        20.11,
+        19.98,
+        19.92,
+        19.97,
+        20.157,
+        20.491
+      ],
+      "volume_24h_usd_b": 1.68
+    },
+    {
+      "name": "DePIN",
+      "coingecko_categories": [
+        "depin"
+      ],
+      "mcap_history_usd_b": [
+        9.97,
+        10.052,
+        10.082,
+        10.065,
+        10.011,
+        9.937,
+        9.862,
+        9.805,
+        9.785,
+        9.814,
+        9.899,
+        10.039,
+        10.224,
+        10.441,
+        10.67
+      ],
+      "volume_24h_usd_b": 0.875
+    },
+    {
+      "name": "Payments",
+      "coingecko_categories": [
+        "payment-solutions"
+      ],
+      "mcap_history_usd_b": [
+        12.413,
+        12.375,
+        12.305,
+        12.22,
+        12.138,
+        12.076,
+        12.049,
+        12.07,
+        12.141,
+        12.26,
+        12.419,
+        12.602,
+        12.792,
+        12.97,
+        13.119
+      ],
+      "volume_24h_usd_b": 1.076
+    },
+    {
+      "name": "RWA",
+      "coingecko_categories": [
+        "real-world-assets-rwa"
+      ],
+      "mcap_history_usd_b": [
+        8.026,
+        8.221,
+        8.378,
+        8.488,
+        8.55,
+        8.571,
+        8.562,
+        8.539,
+        8.522,
+        8.53,
+        8.579,
+        8.681,
+        8.84,
+        9.053,
+        9.311
+      ],
+      "volume_24h_usd_b": 0.764
+    },
+    {
+      "name": "Memecoins",
+      "coingecko_categories": [
+        "meme-token"
+      ],
+      "mcap_history_usd_b": [
+        21.652,
+        21.001,
+        20.395,
+        19.88,
+        19.489,
+        19.238,
+        19.125,
+        19.128,
+        19.213,
+        19.335,
+        19.444,
+        19.496,
+        19.453,
+        19.295,
+        19.015
+      ],
+      "volume_24h_usd_b": 1.559
+    },
+    {
+      "name": "DeFi",
+      "coingecko_categories": [
+        "decentralized-finance-defi"
+      ],
+      "mcap_history_usd_b": [
+        27.791,
+        27.676,
+        27.462,
+        27.185,
+        26.89,
+        26.625,
+        26.433,
+        26.347,
+        26.388,
+        26.557,
+        26.839,
+        27.205,
+        27.612,
+        28.012,
+        28.359
+      ],
+      "volume_24h_usd_b": 2.325
+    },
+    {
+      "name": "Gaming",
+      "coingecko_categories": [
+        "gaming"
+      ],
+      "mcap_history_usd_b": [
+        6.462,
+        6.296,
+        6.126,
+        5.966,
+        5.831,
+        5.731,
+        5.671,
+        5.651,
+        5.667,
+        5.708,
+        5.761,
+        5.812,
+        5.847,
+        5.855,
+        5.828
+      ],
+      "volume_24h_usd_b": 0.478
+    },
+    {
+      "name": "Liquid Staking",
+      "coingecko_categories": [
+        "liquid-staking-tokens"
+      ],
+      "mcap_history_usd_b": [
+        14.843,
+        15.031,
+        15.185,
+        15.294,
+        15.353,
+        15.364,
+        15.334,
+        15.279,
+        15.214,
+        15.16,
+        15.135,
+        15.152,
+        15.22,
+        15.341,
+        15.51
+      ],
+      "volume_24h_usd_b": 1.272
+    }
+  ]
+}

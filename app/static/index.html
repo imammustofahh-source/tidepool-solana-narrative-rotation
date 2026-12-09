@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidepool — Solana Narrative Rotation</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--line:#263157;--text:#e8ecf8;--muted:#93a0c4;--up:#2ee6a8;--down:#ff6b81;--hold:#ffc857;--accent:#6ea8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:30px;margin:0}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 14px}
+.banner{border:1px solid var(--hold);color:var(--hold);border-radius:10px;padding:8px 12px;font-weight:700;margin-bottom:14px}
+.banner.live{border-color:var(--up);color:var(--up)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{font-size:24px;display:block}.kpi span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}tr.row{cursor:pointer}tr.row:hover{background:#1a2342}tr.sel{background:#1d2a52}
+.up{color:var(--up)}.down{color:var(--down)}.hold{color:var(--hold)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+button{background:#1d2a52;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 13px;cursor:pointer;font-weight:600}
+button.on{background:var(--accent);color:#08122b}
+input{background:#0e1530;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px;width:100%}
+pre{white-space:pre-wrap;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 ui-monospace,monospace}
+.muted{color:var(--muted);font-size:13px}.foot{margin-top:16px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+canvas{width:100%;height:230px}
+</style></head><body><div class="wrap">
+<h1>🌊 Tidepool — Solana Narrative Rotation</h1>
+<p class="sub">See which Solana narrative tide is rising before it peaks: sector share of market cap, rotation vs last week, and a daily recap written from the numbers.</p>
+<div id="banner" class="banner">Loading…</div>
+<section class="kpis" id="kpis"></section>
+<div class="grid">
+ <section class="card"><h2>Rotation board <span class="muted" id="basis"></span></h2>
+  <p><button data-f="all" class="on">All</button> <button data-f="Rising">Rising only</button> <button data-f="Fading">Fading only</button></p>
+  <table><thead><tr><th>Sector</th><th>Share</th><th>Δ pp</th><th>Mcap $B</th><th>Change</th><th>Momentum</th><th>Verdict</th></tr></thead>
+  <tbody id="rows"></tbody></table>
+  <p class="muted" id="accounting"></p></section>
+ <section class="card"><h2 id="detailTitle">Sector detail</h2>
+  <canvas id="chart" width="520" height="230"></canvas><p class="muted" id="detail"></p></section>
+</div>
+<div class="grid" style="margin-top:14px">
+ <section class="card"><h2>Daily recap — copy &amp; publish</h2><pre id="recap"></pre>
+  <button id="copy">Copy recap</button> <span class="muted" id="copied"></span></section>
+ <section class="card"><h2>Solana live (read-only)</h2><p id="solana" class="muted">Reading mainnet…</p>
+  <p><input id="wallet" placeholder="Paste a Solana wallet address (read-only balance)"></p>
+  <button id="lookup">Look up balance</button><p class="muted" id="walletOut"></p>
+  <p class="muted">No transactions, no signing, no deposits. Addresses are only read.</p></section>
+</div>
+<section class="card" style="margin-top:14px"><h2>Methodology &amp; integrity</h2>
+<p class="muted">Share = sector market cap ÷ tracked universe (8 mapped narrative sectors + unmapped lane = 100%). Verdict: Rising ≥ +0.30pp, Fading ≤ −0.30pp, else Holding. Momentum = 10×Δpp + 0.5×7d market-cap %. Recap sentences are generated deterministically from board numbers only; missing inputs are reported, never estimated. Sample mode is labelled on every screen and is not live market data.</p></section>
+<div class="foot"><span>Data by Coingecko API</span><span>Tidepool · Long Tail Analytics, Data &amp; Media · Solana mainnet read-only</span></div>
+</div>
+<script>
+let DATA=null,filter='all',selected=null;
+const $=id=>document.getElementById(id);
+const cls=v=>v==='Rising'?'up':v==='Fading'?'down':'hold';
+function render(){
+ const b=DATA.board,rows=b.rows.filter(r=>filter==='all'||r.verdict===filter);
+ $('banner').textContent=DATA.mode_label+' · '+DATA.attribution;
+ $('banner').className='banner'+(DATA.mode!=='sample'?' live':'');
+ $('basis').textContent='('+DATA.basis+')';
+ $('kpis').innerHTML=[
+  [b.top_gainer+' +'+b.top_rotation_pp.toFixed(2)+'pp','Top rotation'],
+  [b.biggest_fader+' '+b.biggest_fade_pp.toFixed(2)+'pp','Biggest fade'],
+  [b.mapped_share_pct.toFixed(1)+'%','Mapped share of universe'],
+  [b.sectors_mapped+' sectors','Narratives tracked'],
+  ['$'+b.universe_mcap_usd_b.toFixed(1)+'B','Tracked universe']].map(x=>`<div class="kpi"><span>${x[1]}</span><b>${x[0]}</b></div>`).join('');
+ $('rows').innerHTML=rows.map(r=>`<tr class="row ${selected===r.name?'sel':''}" data-n="${r.name}"><td><b>${r.name}</b></td><td>${r.share_now_pct.toFixed(2)}%</td><td class="${r.change_pp_7d>=0?'up':'down'}">${r.change_pp_7d>=0?'+':''}${r.change_pp_7d.toFixed(2)}</td><td>${r.mcap_usd_b.toFixed(1)}</td><td class="${r.mcap_change_7d_pct>=0?'up':'down'}">${r.mcap_change_7d_pct>=0?'+':''}${r.mcap_change_7d_pct.toFixed(1)}%</td><td>${r.momentum>=0?'+':''}${r.momentum.toFixed(1)}</td><td><span class="pill ${cls(r.verdict)}">${r.verdict}</span></td></tr>`).join('');
+ $('accounting').textContent=`Accounting: mapped ${b.mapped_share_pct.toFixed(2)}% + unmapped ${b.unmapped_share_pct.toFixed(2)}% = 100%. Click a sector for its 14-day share path.`;
+ document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>{selected=tr.dataset.n;render();});
+ const r=b.rows.find(x=>x.name===selected)||b.rows[0];selected=r.name;
+ $('detailTitle').textContent=r.name+' — share of mapped universe';
+ $('detail').textContent=`${r.name}: ${r.share_7d_ago_pct.toFixed(2)}% → ${r.share_now_pct.toFixed(2)}% (${r.change_pp_7d>=0?'+':''}${r.change_pp_7d.toFixed(2)}pp), market cap $${r.mcap_usd_b.toFixed(1)}B, volume 24h $${(r.volume_24h_usd_b||0).toFixed(2)}B, verdict ${r.verdict}. Categories: ${r.coingecko_categories.join(', ')}.`;
+ draw(r);$('recap').textContent=DATA.recap.text;
+}
+function draw(r){const c=$('chart'),x=c.getContext('2d'),h=r.share_history_pct;
+ x.clearRect(0,0,c.width,c.height);const mn=Math.min(...h),mx=Math.max(...h),pad=(mx-mn)*0.25||0.1;
+ x.strokeStyle='#263157';for(let i=0;i<4;i++){const y=20+i*60;x.beginPath();x.moveTo(44,y);x.lineTo(505,y);x.stroke();}
+ x.fillStyle='#93a0c4';x.font='12px system-ui';
+ x.fillText(mx.toFixed(2)+'%',2,24);x.fillText(mn.toFixed(2)+'%',2,204);x.fillText('-14d',44,226);x.fillText('today',468,226);
+ x.strokeStyle='#2ee6a8';x.lineWidth=3;x.beginPath();
+ h.forEach((v,i)=>{const px=44+i*(461/(h.length-1)),py=200-((v-(mn-pad))/((mx+pad)-(mn-pad)))*180;i?x.lineTo(px,py):x.moveTo(px,py);});
+ x.stroke();}
+document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('button[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();});
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(DATA.recap.text);$('copied').textContent='Copied.';};
+$('lookup').onclick=async()=>{const a=$('wallet').value.trim();$('walletOut').textContent='Reading…';
+ const r=await fetch('/api/wallet?address='+encodeURIComponent(a));const j=await r.json();
+ $('walletOut').textContent=j.error?('Error: '+j.error):(`${j.address} holds ${j.sol} SOL (read-only).`);};
+fetch('/api/rotation').then(r=>r.json()).then(j=>{DATA=j;render();});
+fetch('/api/solana').then(r=>r.json()).then(j=>{$('solana').textContent=j.error?('RPC error: '+j.error):`Mainnet slot ${j.slot.toLocaleString()} · epoch ${j.epoch} · slot ${j.slot_index.toLocaleString()} of ${j.slots_in_epoch.toLocaleString()} in epoch.`;});
+</script></body></html>
