@@ -158,7 +158,7 @@ MVP built 9 Dec 2026 during the hackathon window; public live demo deployed
 on GitHub Pages in snapshot mode the same day. Demo video final cut (2:08,
 English voiceover + captions): `docs/tidepool-demo-final.mp4`, live at
 https://imammustofahh-source.github.io/tidepool-solana-narrative-rotation/tidepool-demo-final.mp4
+Demo video on X: https://x.com/vellope2350891/status/2130546479588954414
 Submission draft: `docs/submission-draft.md`. Remaining before submission:
-refresh the snapshot daily through 15 Dec, upload the video to X/YouTube/Loom
-(listing requirement), and submit through Superteam Earn before
-15 Dec 2026, 23:59 UTC.
+refresh the snapshot daily through 15 Dec and submit through Superteam Earn
+before 15 Dec 2026, 23:59 UTC.
