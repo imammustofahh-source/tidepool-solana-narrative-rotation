@@ -1,72 +1,72 @@
 {
   "mode": "snapshot",
   "source": "CoinGecko API /coins/categories",
-  "fetched_at_utc": "2026-12-10T06:25:32+00:00",
+  "fetched_at_utc": "2026-12-11T06:25:21+00:00",
   "attribution": "Data by CoinGecko API",
   "categories": [
     {
       "id": "real-world-assets-rwa",
       "name": "Real World Assets (RWA)",
-      "market_cap": 69006208410.19789,
-      "market_cap_change_24h": 0.39667213708365495,
-      "volume_24h": 3016747591.1458073,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 67324355751.321724,
+      "market_cap_change_24h": -2.3710581201691365,
+      "volume_24h": 3063996857.856361,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "decentralized-finance-defi",
       "name": "Decentralized Finance (DeFi)",
-      "market_cap": 49461260845.64553,
-      "market_cap_change_24h": 4.300871282675706,
-      "volume_24h": 4440816312.643677,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 47957150117.21275,
+      "market_cap_change_24h": -2.7845352695123164,
+      "volume_24h": 3255659986.022,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "meme-token",
       "name": "Meme",
-      "market_cap": 17572143542.88583,
-      "market_cap_change_24h": 0.27679275803561754,
-      "volume_24h": 1427137608.918801,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 17035925701.874098,
+      "market_cap_change_24h": -2.77086370758591,
+      "volume_24h": 1122444238.4273016,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "artificial-intelligence",
       "name": "Artificial Intelligence (AI)",
-      "market_cap": 15473964625.16348,
-      "market_cap_change_24h": 2.51811193363398,
-      "volume_24h": 1965246923.1503477,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 14774379367.130505,
+      "market_cap_change_24h": -4.403953166942175,
+      "volume_24h": 1239218520.5251496,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "depin",
       "name": "DePIN",
-      "market_cap": 6495125129.47266,
-      "market_cap_change_24h": 2.9486664943285765,
-      "volume_24h": 533361463.3485591,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 6257586683.594386,
+      "market_cap_change_24h": -3.4385986800596173,
+      "volume_24h": 383987752.6237419,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "gaming",
       "name": "Gaming (GameFi)",
-      "market_cap": 2503448848.176445,
-      "market_cap_change_24h": 2.7854925995574127,
-      "volume_24h": 312369516.6700001,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 2438706658.3825555,
+      "market_cap_change_24h": -2.3372339428405353,
+      "volume_24h": 330310642.58556855,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "payment-solutions",
       "name": "Payment Solutions",
-      "market_cap": 1377268672.0671773,
-      "market_cap_change_24h": 1.9309253422263777,
-      "volume_24h": 71947858.69485493,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 1329562404.4114776,
+      "market_cap_change_24h": -3.203407496164093,
+      "volume_24h": 61665089.46184839,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     },
     {
       "id": "liquid-staking-tokens",
       "name": "Liquid Staking Tokens",
-      "market_cap": 37189101.55599494,
-      "market_cap_change_24h": 1.4158060717129253,
-      "volume_24h": 174624694.94899306,
-      "updated_at": "2026-12-10T06:21:40.000Z"
+      "market_cap": 35520697.61780422,
+      "market_cap_change_24h": -4.340481426530317,
+      "volume_24h": 101704313.80676183,
+      "updated_at": "2026-12-11T06:21:50.000Z"
     }
   ]
 }
